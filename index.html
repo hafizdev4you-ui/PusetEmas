@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIZZ JASTEB65 Panel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #1a1508 0%, #080602 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #ffffff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Corak-Corak Emas Keren di Background */
+        body::before, body::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+        body::before { top: -5px; left: -5px; border: 1px dashed rgba(212, 175, 55, 0.1); }
+        body::after { bottom: -5px; right: -5px; border: 1px dashed rgba(212, 175, 55, 0.1); }
+
+        /* Top Header untuk Menu Dalam */
+        .top-header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .brand-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #d4af37;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .top-btn {
+            background-color: rgba(255, 74, 74, 0.1);
+            border: 1px solid rgba(255, 74, 74, 0.3);
+            color: #ff4a4a;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .top-btn:hover {
+            background-color: #ff4a4a;
+            color: #fff;
+            box-shadow: 0 0 10px rgba(255, 74, 74, 0.4);
+        }
+
+        .top-btn.back-btn {
+            background-color: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: #ffe066;
+        }
+
+        .top-btn.back-btn:hover {
+            background-color: #d4af37;
+            color: #000;
+            font-weight: 600;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Container Utama */
+        .container {
+            width: 100%;
+            max-width: 420px;
+            padding: 20px;
+            display: none; /* Dikontrol via JS */
+            position: relative;
+            z-index: 1;
+        }
+
+        .card {
+            background-color: rgba(25, 22, 15, 0.75);
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7), 0 0 20px rgba(212, 175, 55, 0.05);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Garis Corak Hiasan di Pojok Kartu */
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0; right: 0;
+            width: 50px; height: 50px;
+            border-top: 3px solid #d4af37;
+            border-right: 3px solid #d4af37;
+            border-top-right-radius: 28px;
+            opacity: 0.6;
+        }
+
+        /* Elemen Judul */
+        .menu-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #ffe066;
+            text-shadow: 0 0 10px rgba(255, 224, 102, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+
+        .menu-title i {
+            color: #d4af37;
+        }
+
+        .sub-title {
+            color: #8c8573;
+            font-size: 14px;
+            margin-bottom: 35px;
+        }
+
+        /* Form & Input */
+        .input-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #c4b99e;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 20px;
+            color: #d4af37; /* Icon Input Emas */
+            opacity: 0.8;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            background-color: #12100a;
+            border: 1.5px solid #2d2613;
+            border-radius: 50px;
+            padding: 15px 15px 15px 50px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+        }
+
+        .input-wrapper input::placeholder {
+            color: #544d3c;
+        }
+
+        /* Tombol Utama (Premium Shimmer Gold) */
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(90deg, #b38f19, #e6c242, #b38f19);
+            background-size: 200% auto;
+            color: #110f05;
+            border: none;
+            padding: 15px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+            animation: shine 3s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .btn-primary:hover {
+            opacity: 0.95;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.6);
+            color: #000;
+        }
+
+        /* Gaya Khusus untuk Pesan Status Login */
+        .login-msg {
+            margin-top: 15px;
+            font-size: 13px;
+            font-weight: 500;
+            display: none;
+            padding: 10px;
+            border-radius: 10px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Footer Info */
+        .footer-link {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #ffe066;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-link:hover {
+            color: #ffffff;
+            text-shadow: 0 0 8px rgba(255, 224, 102, 0.6);
+        }
+
+        /* Icon Besar Tengah */
+        .center-icon-box {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #b38f19, #f7d763);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 25px auto;
+            font-size: 40px;
+            color: #110f05;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+        }
+
+        .h-important {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #ffe066;
+        }
+
+        .info-text {
+            color: #7a7361;
+            font-size: 12px;
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .info-text i {
+            color: #d4af37;
+        }
+
+        /* Hasil Pembuatan Panel (Menu 4) */
+        .result-box {
+            background-color: #12100a;
+            border: 1px solid #2d2613;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .result-title {
+            font-size: 11px;
+            font-weight: 600;
+            color: #c4b99e;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .result-title i {
+            color: #d4af37;
+        }
+
+        .url-display {
+            background-color: #080704;
+            border: 1px solid #241e0f;
+            padding: 12px 15px;
+            border-radius: 10px;
+            font-size: 13px;
+            color: #e1e0e6;
+            margin-bottom: 12px;
+            word-break: break-all;
+            font-family: monospace;
+        }
+
+        .btn-secondary {
+            width: 100%;
+            background-color: #1c180e;
+            border: 1px solid #3d331d;
+            color: #d4af37;
+            padding: 15px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            background-color: #2b2414;
+            color: #ffe066;
+            border-color: #d4af37;
+        }
+
+        .btn-copy {
+            width: 100%;
+            background-color: #b38f19;
+            color: #110f05;
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+
+        .btn-copy:hover {
+            background-color: #d4af37;
+        }
+
+        /* Pop-up Modal Sukses (Menu 3) Luxury Dark Gold */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            background: #1c1912;
+            color: #ffffff;
+            width: 90%;
+            max-width: 340px;
+            border-radius: 20px;
+            border: 2px solid #d4af37;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+            transform: scale(0.8);
+            transition: 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: scale(1);
+        }
+
+        .modal-icon {
+            width: 60px;
+            height: 60px;
+            border: 2px solid #d4af37;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px auto;
+            color: #d4af37;
+            font-size: 30px;
+            background: rgba(212, 175, 55, 0.1);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .modal-card h3 {
+            font-size: 22px;
+            font-weight: 600;
+            color: #ffe066;
+            margin-bottom: 8px;
+        }
+
+        .modal-card p {
+            font-size: 14px;
+            color: #a69e8f;
+            margin-bottom: 25px;
+        }
+
+        .modal-btn {
+            background: linear-gradient(90deg, #b38f19, #d4af37);
+            color: #110f05;
+            border: none;
+            padding: 10px 35px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3);
+            transition: 0.2s;
+        }
+
+        .modal-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" src="https://files.catbox.moe/xtx3gy.mp3" loop></audio>
+
+    <div id="topHeader" class="top-header">
+        <div class="brand-logo">FIZZ JASTEB65</div>
+        <button id="headerBtn" class="top-btn" onclick="logout()">
+            <i class="fa-solid to-icon fa-right-from-bracket"></i> <span id="headerBtnText">Logout</span>
+        </button>
+    </div>
+
+    <div id="menu1" class="container" style="display: block;">
+        <div class="card">
+            <div class="menu-title">
+                <i class="fa-solid fa-store"></i> MENU LOGIN
+            </div>
+            <div class="sub-title">Login Panel FIZZ JASTEB</div>
+
+            <div class="input-group">
+                <label>USERNAME</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="username" placeholder="Masukkan username">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>PASSWORD</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="password" placeholder="••••••">
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="handleLogin()">
+                <i class="fa-solid fa-right-to-bracket"></i> Login Sekarang
+            </button>
+
+            <div id="loginMessage" class="login-msg"></div>
+
+            <a href="https://whatsapp.com/channel/0029Vb8LqAw2f3EKvTb0Ro3r" target="_blank" class="footer-link">
+                <i class="fa-solid fa-shield"></i> User + pw ? &rarr; Di Saluran
+            </a>
+        </div>
+    </div>
+
+    <div id="menu2" class="container">
+        <div class="card">
+            <div class="center-icon-box">
+                <i class="fa-solid fa-gears"></i>
+            </div>
+            <div class="h-important">Create Panel Result</div>
+            <div class="sub-title">Enter your panel name to get started</div>
+
+            <div class="input-group" style="margin-bottom: 25px;">
+                <div class="input-wrapper">
+                    <input type="text" id="panelName" placeholder="Enter Panel Name..." style="padding-left: 20px; text-align: center; border-radius: 15px;">
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="handleCreatePanel()">
+                <i class="fa-solid fa-pen"></i> Create Panel
+            </button>
+
+            <div class="info-text">
+                <i class="fa-solid fa-circle-info"></i> Make sure to use it wisely
+            </div>
+        </div>
+    </div>
+
+    <div id="menu3Modal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3>Berhasil!</h3>
+            <p>Buat Panel Seperlunya</p>
+            <button class="modal-btn" onclick="closeModalAndGoToMenu4()">OK</button>
+        </div>
+    </div>
+
+    <div id="menu4" class="container">
+        <div class="card" style="padding: 30px 20px;">
+            <div class="center-icon-box" style="width: 70px; height: 70px; font-size: 30px; margin-bottom: 15px;">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <div class="h-important" style="font-size: 22px;">Panel Successfully Created!</div>
+            <div class="sub-title" style="margin-bottom: 25px;">Your panel is ready to use</div>
+
+            <div class="result-box">
+                <div class="result-title">
+                    <i class="fa-solid fa-link"></i> API ( KONEKIN KE PUSAT )
+                </div>
+                <div class="url-display" id="apiUrl">https://asal-masuk-kinghoat-ovh.apiii.php</div>
+                <button class="btn-copy" onclick="copyText('apiUrl')">
+                    <i class="fa-solid fa-copy"></i> Copy
+                </button>
+            </div>
+
+            <div class="result-box">
+                <div class="result-title">
+                    <i class="fa-solid fa-gears"></i> PANEL ( SETING EMAIL )
+                </div>
+                <div class="url-display" id="panelUrl">https://asal-masuk-kinghoat-ovh.netlify.app//</div>
+                <button class="btn-copy" onclick="copyText('panelUrl')">
+                    <i class="fa-solid fa-copy"></i> Copy
+                </button>
+            </div>
+
+            <button class="btn-primary" style="margin-top: 20px;" onclick="alert('Membuka Panel...')">
+                <i class="fa-solid fa-rocket"></i> Open Panel Now
+            </button>
+
+            <button class="btn-secondary" onclick="backToCreate()">
+                <i class="fa-solid fa-circle-plus"></i> Create Another Panel
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Memaksa lagu mencoba berputar saat user berinteraksi pertama kali (mengantisipasi kebijakan browser)
+        window.addEventListener('click', function() {
+            const music = document.getElementById('bgMusic');
+            if (music.paused) {
+                music.play().catch(err => console.log("Menunggu interaksi masuk..."));
+            }
+        }, { once: true });
+
+        // Fungsi Login (Menu 1 ke Menu 2) yang telah di-edit
+        function handleLogin() {
+            const userInp = document.getElementById('username').value;
+            const passInp = document.getElementById('password').value;
+            const msgBox = document.getElementById('loginMessage');
+            const music = document.getElementById('bgMusic');
+
+            if (userInp === '1156' && passInp === '1156') {
+                music.play().catch(error => {
+                    console.log("Autoplay dicegah oleh Browser. Lagu akan diputar setelah interaksi.");
+                });
+
+                msgBox.style.display = 'block';
+                msgBox.style.color = '#4caf50';
+                msgBox.style.backgroundColor = 'rgba(76, 175, 80, 0.1)';
+                msgBox.innerText = '✅Pasword Benar';
+
+                setTimeout(function() {
+                    msgBox.style.display = 'none'; 
+                    
+                    document.getElementById('menu1').style.display = 'none';
+                    document.getElementById('menu2').style.display = 'block';
+                    
+                    const topHeader = document.getElementById('topHeader');
+                    topHeader.style.display = 'flex';
+                    document.getElementById('headerBtnText').innerText = 'Logout';
+                    document.getElementById('headerBtn').className = 'top-btn';
+                    document.getElementById('headerBtn').setAttribute('onclick', 'logout()');
+                }, 1000);
+
+            } else {
+                msgBox.style.display = 'block';
+                msgBox.style.color = '#ff4a4a';
+                msgBox.style.backgroundColor = 'rgba(255, 74, 74, 0.1)';
+                msgBox.innerText = '❌Pasword Salah Silahkan Beli Akses Dulu Ke fizz';
+            }
+        }
+
+        // Fungsi klik Create Panel (Menu 2 ke Menu 3 Modal)
+        function handleCreatePanel() {
+            const panelName = document.getElementById('panelName').value;
+            if (panelName.trim() === "") {
+                alert("Silahkan masukkan nama panel terlebih dahulu!");
+                return;
+            }
+            document.getElementById('menu3Modal').classList.add('active');
+        }
+
+        // Fungsi klik OK di Modal (Menu 3 ke Menu 4)
+        function closeModalAndGoToMenu4() {
+            document.getElementById('menu3Modal').classList.remove('active');
+            
+            document.getElementById('menu2').style.display = 'none';
+            document.getElementById('menu4').style.display = 'block';
+
+            document.getElementById('headerBtnText').innerText = 'Create New';
+            document.getElementById('headerBtn').className = 'top-btn back-btn';
+            document.getElementById('headerBtn').setAttribute('onclick', 'backToCreate()');
+        }
+
+        // Fungsi kembali untuk membuat panel baru
+        function backToCreate() {
+            document.getElementById('menu4').style.display = 'none';
+            document.getElementById('menu2').style.display = 'block';
+            document.getElementById('panelName').value = ''; 
+
+            document.getElementById('headerBtnText').innerText = 'Logout';
+            document.getElementById('headerBtn').className = 'top-btn';
+            document.getElementById('headerBtn').setAttribute('onclick', 'logout()');
+        }
+
+        // Fungsi Logout total Kembali ke Menu 1
+        function logout() {
+            document.getElementById('menu2').style.display = 'none';
+            document.getElementById('menu4').style.display = 'none';
+            document.getElementById('topHeader').style.display = 'none';
+            document.getElementById('menu1').style.display = 'block';
+            
+            document.getElementById('bgMusic').pause();
+            document.getElementById('bgMusic').currentTime = 0;
+
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('panelName').value = '';
+            document.getElementById('loginMessage').style.display = 'none'; 
+        }
+
+        // Fungsi Copy Teks ke Clipboard
+        function copyText(elementId) {
+            const textToCopy = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                alert("Salin berhasil: " + textToCopy);
+            }).catch(err => {
+                console.error('Gagal menyalin teks: ', err);
+            });
+        }
+    </script>
+</body>
+</html>
